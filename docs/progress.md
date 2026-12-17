@@ -11,14 +11,14 @@
 | Fase | Status |
 |---|---|
 | Planejamento e documentação | ✅ Concluído |
-| Sprint 1 — Fundação | 🔲 Não iniciado |
+| Sprint 1 — Fundação | ✅ Concluído |
 | Sprint 2 — Prospecção e Cadastro | 🔲 Não iniciado |
 | Sprint 3 — Análise e Qualificação | 🔲 Não iniciado |
 | Sprint 4 — CRM e Propostas | 🔲 Não iniciado |
 | Sprint 5 — WhatsApp | 🔲 Não iniciado |
 | Sprint 6 — Finalização e Deploy | 🔲 Não iniciado |
 
-**Implementação:** Não iniciada
+**Implementação:** Sprint 1 concluído (em andamento para Sprint 2)
 
 ---
 
@@ -47,7 +47,18 @@ Todos os arquivos de documentação foram criados:
 
 ## O Que Está em Andamento
 
-Nada. A implementação ainda não foi iniciada.
+Pronto para iniciar o Sprint 2 — Prospecção e Cadastro.
+
+### Sprint 1 — Fundação (100%)
+
+- Projeto Next.js 16 (App Router, TypeScript strict, Tailwind CSS v4, Shadcn UI) configurado
+- Migrations SQL do Supabase para todas as 17 tabelas, enums, índices, triggers, RLS e filas pgmq
+- Autenticação Supabase SSR (`proxy.ts`, clientes browser/server, `/login` com senha e magic link)
+- Shell da aplicação (`Sidebar`, `Header`, `DashboardShell`, `(dashboard)/layout.tsx`, `loading.tsx` e `error.tsx`)
+- Dashboard (`/dashboard`) com 9 `MetricCard`s conectados ao Supabase e empty states
+- Módulo completo de Serviços (`/services`, `/services/new`, `/services/[id]`, `/services/[id]/edit`)
+- Página de Configurações (`/settings`) com Perfil, Integrações e WhatsApp
+- Providers do TanStack Query v5 + listener de autenticação Supabase (`src/app/providers.tsx`)
 
 ---
 
@@ -212,6 +223,7 @@ Implementação começa aqui. Duração estimada: 2 semanas.
 | Data | Atualização |
 |---|---|
 | Dez/2026 | Documentação de planejamento criada (versão 1.0.0) |
+| 17/12/2026 | Sprint 1 implementado |
 
 ---
 

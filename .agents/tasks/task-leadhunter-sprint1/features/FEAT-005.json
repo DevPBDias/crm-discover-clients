@@ -2,7 +2,7 @@
   "id": "FEAT-005",
   "type": "feat",
   "description": "Wire up TanStack Query providers, finalize the root layout, run full TypeScript check and production build, and update docs/progress.md. Depends on all previous FEATs. This is the integration and verification FEAT.",
-  "status": "pending",
+  "status": "completed",
   "steps": [
     "Create src/app/providers.tsx — a 'use client' component. Implements: (a) `QueryClientProvider` from `@tanstack/react-query` wrapping children, (b) `ReactQueryDevtools` from `@tanstack/react-query-devtools` included only in development (`process.env.NODE_ENV === 'development'`), (c) a Supabase auth state listener that calls `supabase.auth.onAuthStateChange` and handles SIGNED_OUT by redirecting to /login using `useRouter`. The QueryClient should be created with `useState` to avoid sharing state between requests: `const [queryClient] = useState(() => new QueryClient({ defaultOptions: { queries: { staleTime: 30_000, gcTime: 300_000 } } }))`. Props: `{ children: React.ReactNode }`. Import createClient from '@/lib/supabase/client'.",
 

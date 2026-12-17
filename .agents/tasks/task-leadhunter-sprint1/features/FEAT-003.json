@@ -2,7 +2,7 @@
   "id": "FEAT-003",
   "type": "feat",
   "description": "Build the application shell: the (auth) login page, the (dashboard) layout with Sidebar and Header, the DashboardShell container component, and all error.tsx/loading.tsx route files. Depends on FEAT-001 (Shadcn components, cn()) and FEAT-002 (Supabase clients, types). Independent of FEAT-004 and FEAT-005.",
-  "status": "pending",
+  "status": "completed",
   "steps": [
     "Create src/app/(auth)/login/page.tsx — a 'use client' component. Implements: (a) email + password sign-in form using react-hook-form with Zod validation (email required valid email, password required min 6 chars), (b) calls `supabase.auth.signInWithPassword()` from the browser client, (c) on success: `router.push('/dashboard')` using `useRouter` from `next/navigation`, (d) on error: displays the error message from Supabase below the form, (e) a secondary 'Magic Link' button that calls `supabase.auth.signInWithOtp({ email })` and shows a 'Check your email' message, (f) loading state with disabled button and spinner while request is in-flight, (g) centered layout: full-height flex column, white card centered, logo at top (Target icon from lucide-react + 'LeadHunter AI' text), (h) no layout wrapper (auth group has no sidebar). Use Shadcn Button, Input, Label, Card components. Import createClient from '@/lib/supabase/client'.",
 

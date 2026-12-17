@@ -2,7 +2,7 @@
   "id": "FEAT-004",
   "type": "feat",
   "description": "Implement the Dashboard page (9 metric cards, empty states, recent activities, upcoming follow-ups), the full Services CRUD module (Zod schema, Server Actions, service-card, service-form, all 4 pages), and the Settings page. Depends on FEAT-001, FEAT-002, FEAT-003. Independent of FEAT-005.",
-  "status": "pending",
+  "status": "completed",
   "steps": [
     "Create src/lib/validations/services.ts — Zod schema for the services table. The DB services table has: name (text, required, min 1 max 100), description (text, optional), category (text, optional), base_price (numeric, optional, non-negative), price_type (enum: 'fixed' | 'range' | 'custom', default 'fixed'), is_active (boolean, default true). The UI form extends this with client-only display fields stored in a separate `metadata` JSONB field (not in the DB schema as defined): price_min, price_max, estimated_days_min, estimated_days_max (all optional numbers), features (string array, optional), differentials (string array, optional), display_order (number, optional). Decision: since the DB services table does NOT have these extra columns, store them as a JSON blob in the `description` field (structured as `{ summary: string, metadata: {...} }`) OR add them as typed form fields that only map to what the DB actually has. Correct decision: map the form to actual DB columns only. The form has name, description (plain text), category, base_price, price_type, is_active. The richer fields (features, differentials, estimated_days) are NOT in the DB — do not fake them. The service-form will only expose fields that exist in the DB. Document this decision in a comment at the top of the file. Export: `serviceSchema`, `ServiceFormValues` type.",
 

@@ -145,6 +145,7 @@ export type Database = {
           created_at?: string;
           updated_at?: string;
         };
+        Relationships: [];
       };
       businesses: {
         Row: {
@@ -252,6 +253,7 @@ export type Database = {
           created_at?: string;
           updated_at?: string;
         };
+        Relationships: [];
       };
       search_jobs: {
         Row: {
@@ -317,6 +319,7 @@ export type Database = {
           created_at?: string;
           updated_at?: string;
         };
+        Relationships: [];
       };
       business_sources: {
         Row: {
@@ -349,6 +352,7 @@ export type Database = {
           collected_at?: string;
           created_at?: string;
         };
+        Relationships: [];
       };
       website_analyses: {
         Row: {
@@ -447,6 +451,7 @@ export type Database = {
           analyzed_at?: string;
           created_at?: string;
         };
+        Relationships: [];
       };
       lead_scores: {
         Row: {
@@ -509,6 +514,7 @@ export type Database = {
           scored_at?: string;
           created_at?: string;
         };
+        Relationships: [];
       };
       lead_notes: {
         Row: {
@@ -541,6 +547,7 @@ export type Database = {
           created_at?: string;
           updated_at?: string;
         };
+        Relationships: [];
       };
       contact_permissions: {
         Row: {
@@ -585,6 +592,7 @@ export type Database = {
           user_agent?: string | null;
           created_at?: string;
         };
+        Relationships: [];
       };
       conversations: {
         Row: {
@@ -638,6 +646,7 @@ export type Database = {
           created_at?: string;
           updated_at?: string;
         };
+        Relationships: [];
       };
       messages: {
         Row: {
@@ -700,6 +709,7 @@ export type Database = {
           read_at?: string | null;
           created_at?: string;
         };
+        Relationships: [];
       };
       ai_interactions: {
         Row: {
@@ -756,6 +766,7 @@ export type Database = {
           error_message?: string | null;
           created_at?: string;
         };
+        Relationships: [];
       };
       sales_proposals: {
         Row: {
@@ -824,6 +835,7 @@ export type Database = {
           created_at?: string;
           updated_at?: string;
         };
+        Relationships: [];
       };
       activities: {
         Row: {
@@ -871,6 +883,7 @@ export type Database = {
           created_at?: string;
           updated_at?: string;
         };
+        Relationships: [];
       };
       services: {
         Row: {
@@ -909,6 +922,7 @@ export type Database = {
           created_at?: string;
           updated_at?: string;
         };
+        Relationships: [];
       };
       ai_knowledge: {
         Row: {
@@ -941,6 +955,7 @@ export type Database = {
           created_at?: string;
           updated_at?: string;
         };
+        Relationships: [];
       };
       integration_settings: {
         Row: {
@@ -970,6 +985,7 @@ export type Database = {
           created_at?: string;
           updated_at?: string;
         };
+        Relationships: [];
       };
       suppression_list: {
         Row: {
@@ -999,8 +1015,10 @@ export type Database = {
           added_at?: string;
           created_at?: string;
         };
+        Relationships: [];
       };
     };
+    Views: Record<string, never>;
     Enums: {
       crm_stage: CrmStage;
       verification_status: VerificationStatus;
