@@ -1,0 +1,22 @@
+{
+  "project_type": "Greenfield Next.js 15 App Router + Supabase full-stack SaaS — no source files yet, only docs and .env.example exist",
+  "language": "TypeScript (strict mode, noUncheckedIndexedAccess: true)",
+  "build_system": "npm (Node.js 22.13 / npm 11.6). create-next-app bootstraps webpack bundler; Tailwind v4 uses @theme directive inside CSS files — NO tailwind.config.js for custom theme tokens. Package manager: npm (README says pnpm but the task prompt specifies npx/npm commands — use npm throughout).",
+  "test_framework": "No test framework configured in Sprint 1. Verification is via TypeScript type-check (npx tsc --noEmit) and production build (npm run build).",
+  "build_command": "npm run build",
+  "test_command": "npx tsc --noEmit && npm run build",
+  "verification_instructions": "1. Run `npx tsc --noEmit` — must exit 0 with no errors. 2. Run `npm run build` — must complete without errors. 3. Verify no NEXT_PUBLIC_ env var holds a secret key. 4. Confirm supabase/migrations/ contains 5 .sql files numbered 001–005.",
+  "snapshot_or_generated_files": "null — Sprint 1 does not run `supabase gen types typescript`; types/database.ts is hand-authored from docs/database-schema.md. No other generated files are checked in.",
+  "environment_constraints": "Windows (PowerShell). The workspace is c:\\Users\\User\\Desktop\\Projetos\\crm-discover-clients. Use npm, not pnpm (despite README). Do NOT start a dev server during implementation. create-next-app must be run with --no-git flag (git repo already exists). Answer 'No' to Turbopack prompt. All secrets stay in .env.local only.",
+  "contribution_requirements": "TypeScript strict: zero `any` without comment. No fake/hardcoded data — use empty states. Server Components by default; 'use client' only where required. Server Actions for mutations, Server Components for reads. Tailwind v4: NO tailwind.config.js for custom tokens — use CSS variables + @theme in globals.css. Do NOT modify Shadcn base components in src/components/ui/. SUPABASE_SERVICE_ROLE_KEY never prefixed NEXT_PUBLIC_. Each page needs error.tsx and loading.tsx.",
+  "key_patterns": "Layout groups: (auth) for login/register (no sidebar), (dashboard) for authenticated pages (with sidebar). Supabase clients: src/lib/supabase/client.ts uses createBrowserClient from @supabase/ssr; src/lib/supabase/server.ts uses createServerClient with async cookies() from next/headers. Middleware at src/middleware.ts uses updateSession pattern. cn() helper lives in src/lib/utils.ts (clsx + tailwind-merge). Server Actions live in src/modules/<domain>/actions.ts. Zod schemas live in src/lib/validations/<domain>.ts. Services table in DB has only: id, user_id, name, description, category, base_price, price_type (fixed/range/custom), is_active — the richer fields (price_min, price_max, estimated_days_min/max, features[], differentials[], display_order) must be added via service-form UI state and stored as JSONB extras or the form must adapt to actual schema.",
+  "relevant_files": [
+    "docs/database-schema.md",
+    "docs/architecture.md",
+    "docs/roadmap.md",
+    "docs/progress.md",
+    ".env.example",
+    "README.md"
+  ],
+  "directory_structure": "Root: .git/, docs/, .env.example, README.md — nothing else. All source will be created under src/ (Next.js App Router) and supabase/migrations/. Key src subdirs: app/(auth)/, app/(dashboard)/, components/layout/, components/dashboard/, components/services/, components/ui/ (Shadcn-managed), lib/supabase/, lib/validations/, modules/services/, types/."
+}

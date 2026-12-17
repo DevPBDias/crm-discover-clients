@@ -1,0 +1,39 @@
+{
+  "id": "FEAT-G003",
+  "type": "chore",
+  "description": "Remove all OpenAI and Anthropic references from .env.example, README.md, and docs/ai-system.md. Update documentation to reflect Gemini as the sole AI provider. Run final audit to confirm zero OpenAI references in functional code. Independent of FEAT-G002 (documentation changes do not affect compilation).",
+  "status": "pending",
+  "steps": [
+    "Update .env.example. In the INTELIGÊNCIA ARTIFICIAL section: (a) Remove the entire `--- OpenAI ---` block (AI_PROVIDER=openai comment, OPENAI_API_KEY, OPENAI_DEFAULT_MODEL and their comments), (b) Remove the entire `--- Anthropic Claude ---` block (ANTHROPIC_API_KEY, ANTHROPIC_DEFAULT_MODEL and their comments), (c) Remove the `--- Google AI (Gemini) ---` block header and replace GOOGLE_AI_API_KEY/GOOGLE_AI_DEFAULT_MODEL with the new variables GEMINI_API_KEY and GEMINI_MODEL, (d) Remove AI_PROVIDER (there is now only one provider), (e) Keep AI_DAILY_COST_ALERT_USD with its original comment. Final INTELIGÊNCIA ARTIFICIAL section must look like:\n\n```\n# ===========================================\n# INTELIGÊNCIA ARTIFICIAL\n# ===========================================\n\n# Alerta de custo diário em USD — sistema notifica quando custo do dia excede esse valor\nAI_DAILY_COST_ALERT_USD=5.00\n\n# --- Google Gemini ---\n# Obter em: aistudio.google.com/app/apikey\n# Plano gratuito: gemini-2.5-flash (500 req/dia, 15 req/min)\n# Sem configuração de faturamento — sistema interrompe chamadas ao atingir a cota\nGEMINI_API_KEY=\nGEMINI_MODEL=gemini-2.5-flash\n```",
+
+    "Update README.md. (a) In the 'Inteligência Artificial' table under Stack Tecnológica, replace the three-row table (OpenAI/Anthropic/Google AI) with a single row: `| Google Gemini | gemini-2.5-flash | Único provedor de IA — plano gratuito |`. (b) In the 'Credenciais Necessárias' section, replace the entire 'Inteligência Artificial' subsection with: `### Inteligência Artificial\n- GEMINI_API_KEY — aistudio.google.com/app/apikey (plano gratuito)\n- GEMINI_MODEL — modelo a usar (padrão: gemini-2.5-flash)`. Remove the AI_PROVIDER, OPENAI_API_KEY, ANTHROPIC_API_KEY, GOOGLE_AI_API_KEY entries.",
+
+    "Update docs/ai-system.md. This requires careful editing — preserve the business logic documentation while removing OpenAI-specific implementation details. Changes: (a) Section 1 'Implementações de Provedores': remove the OpenAIProvider and AnthropicProvider code blocks entirely; replace with a note that only GeminiProvider exists. (b) Section 1 'Factory de Provedores': replace the multi-provider switch with the Gemini-only factory code. (c) Section 4 'Saídas Estruturadas JSON': replace the OpenAI json_schema and Anthropic tool_use examples with the Gemini responseMimeType + responseSchema approach using @google/genai. (d) Section 6 'Tabela de preços': remove OpenAI and Anthropic rows; keep only gemini-2.5-flash ($0 input / $0 output on free tier) and gemini-2.5-pro ($1.25 / $10.00). Update the estimateCost function example to reflect these prices. (e) Section 7 'Modelos Sugeridos por Caso de Uso': replace all gpt-4o-mini/gpt-4o/claude entries with gemini-2.5-flash for all use cases (the free tier model covers all scenarios). (f) Add a new section at the top: '## Proteção de Cota Gratuita' explaining the AIQuotaExceededError behavior and that no paid fallback exists. Do NOT remove: the AIProvider interface definition, the agent schemas (sections 2.x), the prompt injection protection (section 5), or the AI interaction registration logic (section 6 workflow).",
+
+    "Run the final audit. Execute these commands and confirm zero functional-code matches: (a) `Select-String -Path 'src\\*' -Pattern 'openai' -Recurse` — must return no results, (b) `Select-String -Path 'src\\*' -Pattern 'anthropic' -Recurse` — must return no results, (c) `Select-String -Path '.env.example' -Pattern 'OPENAI'` — must return no results, (d) `Select-String -Path '.env.example' -Pattern 'ANTHROPIC'` — must return no results, (e) confirm GEMINI_API_KEY and GEMINI_MODEL appear in .env.example.",
+
+    "Run `npx tsc --noEmit` and `npm run build` for the final integration check. Fix any issues found.",
+
+    "Update docs/progress.md: (a) add a new section 'Migração Gemini (100%)' under 'O Que Foi Concluído' listing: AI provider layer (GeminiProvider), 4 agent modules, Zod schemas, .env.example cleanup, (b) add entry to 'Histórico de Atualizações' with today's date and 'Migração OpenAI → Gemini concluída'.",
+
+    "Commit: `git add -A && git commit -m \"feat: Integração Google Gemini API — provedor único de IA\\n\\n- GeminiProvider com @google/genai SDK\\n- 4 agentes: LeadQualifier, CommercialAssistant, ProposalGenerator, MessageSuggester\\n- Schemas Zod preservados com saídas estruturadas via responseMimeType\\n- AIQuotaExceededError para proteção de cota gratuita (sem fallback OpenAI)\\n- .env.example atualizado: GEMINI_API_KEY + GEMINI_MODEL\\n- Documentação atualizada: zero referências OpenAI em código funcional\"`"
+  ],
+  "acceptance_criteria": [
+    ".env.example has GEMINI_API_KEY and GEMINI_MODEL, no OPENAI_API_KEY, no ANTHROPIC_API_KEY",
+    "README.md AI stack table shows only Google Gemini row",
+    "docs/ai-system.md describes Gemini-only implementation; no OpenAI or Anthropic code examples remain in functional sections",
+    "PowerShell Select-String for 'openai' in src/ returns zero matches",
+    "PowerShell Select-String for 'anthropic' in src/ returns zero matches",
+    "`npx tsc --noEmit` exits with code 0",
+    "`npm run build` completes without errors",
+    "git commit with the specified message exists"
+  ],
+  "verification": [
+    "npx tsc --noEmit",
+    "npm run build",
+    "Select-String -Path 'src\\*' -Pattern 'openai' -Recurse",
+    "Select-String -Path '.env.example' -Pattern 'OPENAI'"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}

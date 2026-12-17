@@ -1,0 +1,23 @@
+{
+  "project_type": "Next.js 15 App Router + Supabase full-stack SaaS — source code created by Sprint 1 (task-leadhunter-sprint1)",
+  "language": "TypeScript (strict mode, noUncheckedIndexedAccess: true)",
+  "build_system": "npm. Package manager: npm. Build: npm run build. No pnpm.",
+  "test_framework": "No test framework in Sprint 1. Verification via npx tsc --noEmit and npm run build.",
+  "build_command": "npm run build",
+  "test_command": "npx tsc --noEmit && npm run build",
+  "verification_instructions": "1. Run `npx tsc --noEmit` — must exit 0. 2. Run `npm run build` — must complete without errors. 3. Grep for 'openai' and 'OPENAI' in src/ — must return zero matches. 4. Grep for 'anthropic' and 'ANTHROPIC' in src/ — must return zero matches. 5. Confirm .env.example has GEMINI_API_KEY and GEMINI_MODEL, no OPENAI_API_KEY.",
+  "snapshot_or_generated_files": "null",
+  "environment_constraints": "Windows (PowerShell). Workspace: c:\\Users\\User\\Desktop\\Projetos\\crm-discover-clients. Use npm, not pnpm. Do NOT start a dev server. All secrets in .env.local only. Node.js 22+ required by @google/genai v3+.",
+  "contribution_requirements": "TypeScript strict: zero `any` without comment. No OpenAI fallback — when Gemini 429 fires, throw AIQuotaExceededError and surface to user. No @google/generative-ai (old SDK) — use @google/genai only. Server-side only: GeminiProvider must never run in the browser (no NEXT_PUBLIC_ for GEMINI_API_KEY). zod-to-json-schema must be a direct dependency.",
+  "key_patterns": "AI provider lives in src/services/ai/. Agents live in src/modules/<domain>/. Zod schemas in src/modules/lead-intelligence/schemas.ts. Factory pattern: createAIProvider() returns GeminiProvider singleton. Structured output: ai.models.generateContent() with config.responseMimeType='application/json' and config.responseSchema from zod-to-json-schema. Retry logic: 3 attempts on structured output, throw AIStructuredOutputError on 3rd failure. 429 handling: catch HTTP 429 from SDK, throw AIQuotaExceededError (never retry on 429 — quota is exhausted). Cost tracking: insert row in ai_interactions table via supabase service_role after each completion.",
+  "relevant_files": [
+    "c:\\Users\\User\\Desktop\\Projetos\\crm-discover-clients\\.agents\\tasks\\task-gemini-migration\\features\\FEAT-G001.json",
+    "c:\\Users\\User\\Desktop\\Projetos\\crm-discover-clients\\.agents\\tasks\\task-gemini-migration\\features\\FEAT-G002.json",
+    "c:\\Users\\User\\Desktop\\Projetos\\crm-discover-clients\\.agents\\tasks\\task-gemini-migration\\features\\FEAT-G003.json",
+    "c:\\Users\\User\\Desktop\\Projetos\\crm-discover-clients\\docs\\ai-system.md",
+    "c:\\Users\\User\\Desktop\\Projetos\\crm-discover-clients\\docs\\architecture.md",
+    "c:\\Users\\User\\Desktop\\Projetos\\crm-discover-clients\\.env.example",
+    "c:\\Users\\User\\Desktop\\Projetos\\crm-discover-clients\\README.md"
+  ],
+  "directory_structure": "After Sprint 1: src/app/, src/components/, src/lib/, src/modules/, src/services/, src/types/, supabase/migrations/. This task creates: src/services/ai/ (types.ts, errors.ts, factory.ts, index.ts, providers/gemini.ts, prompts/base.ts), src/modules/lead-intelligence/schemas.ts + qualifier.ts, src/modules/commercial-assistant/assistant.ts, src/modules/proposals/generator.ts, src/modules/whatsapp/message-suggester.ts."
+}

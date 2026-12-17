@@ -1,0 +1,46 @@
+{
+  "id": "FEAT-003",
+  "type": "feat",
+  "description": "Build the application shell: the (auth) login page, the (dashboard) layout with Sidebar and Header, the DashboardShell container component, and all error.tsx/loading.tsx route files. Depends on FEAT-001 (Shadcn components, cn()) and FEAT-002 (Supabase clients, types). Independent of FEAT-004 and FEAT-005.",
+  "status": "pending",
+  "steps": [
+    "Create src/app/(auth)/login/page.tsx — a 'use client' component. Implements: (a) email + password sign-in form using react-hook-form with Zod validation (email required valid email, password required min 6 chars), (b) calls `supabase.auth.signInWithPassword()` from the browser client, (c) on success: `router.push('/dashboard')` using `useRouter` from `next/navigation`, (d) on error: displays the error message from Supabase below the form, (e) a secondary 'Magic Link' button that calls `supabase.auth.signInWithOtp({ email })` and shows a 'Check your email' message, (f) loading state with disabled button and spinner while request is in-flight, (g) centered layout: full-height flex column, white card centered, logo at top (Target icon from lucide-react + 'LeadHunter AI' text), (h) no layout wrapper (auth group has no sidebar). Use Shadcn Button, Input, Label, Card components. Import createClient from '@/lib/supabase/client'.",
+
+    "Create src/app/(auth)/login/loading.tsx — minimal skeleton: `export default function LoginLoading() { return <div className=\"flex h-screen items-center justify-center\"><div className=\"h-8 w-8 animate-spin rounded-full border-2 border-primary border-t-transparent\" /></div>; }`",
+
+    "Create src/app/(auth)/login/error.tsx — a 'use client' error boundary component with a 'Something went wrong' message and a Reset button.",
+
+    "Create src/components/layout/sidebar.tsx — a 'use client' component (needs usePathname). Implements: (a) top section: Target icon + 'LeadHunter AI' text as the logo, (b) nav links list with Lucide icons — Dashboard (LayoutDashboard icon, href='/dashboard'), Prospecção (Search icon, href='/prospecting'), Leads (Users icon, href='/leads'), CRM (Kanban icon, href='/crm'), Conversas (MessageCircle icon, href='/conversations'), Propostas (FileText icon, href='/proposals'), Serviços (Briefcase icon, href='/services'), Configurações (Settings icon, href='/settings'), (c) active link: compare `usePathname()` to each href — apply active styles (bg-primary/10 text-primary font-medium) when pathname starts with that href, (d) footer section: user avatar (Avatar + AvatarFallback from Shadcn), user name (passed as prop), logout button (calls supabase.auth.signOut() then router.push('/login')), (e) mobile responsiveness: on mobile (< md breakpoint) the sidebar is hidden by default and toggleable via a Sheet component from Shadcn — the mobile trigger button lives in the Header, (f) Props interface: `{ user: { full_name: string | null; email: string } }`. Import createClient from '@/lib/supabase/client' for the logout action.",
+
+    "Create src/components/layout/header.tsx — a Server Component. Receives `title: string` as a prop. Renders: (a) the page title as an h1, (b) a placeholder search input (non-functional in Sprint 1, just the UI with a Search icon and 'Buscar...' placeholder text), (c) a notification bell icon (Bell from lucide-react) with a badge (Badge from Shadcn), (d) a user avatar that opens a DropdownMenu with Profile and Logout options. The notification badge count is hardcoded to 0 (no notification system in Sprint 1 — empty state). The user avatar and name come from props: `{ user: { full_name: string | null; email: string } }`.",
+
+    "Create src/components/layout/dashboard-shell.tsx — a Server Component (no 'use client'). It wraps children in a `<main>` with the appropriate padding and max-width. Props: `{ children: React.ReactNode }`. Simple layout: `<main className=\"flex-1 overflow-auto p-6\">{children}</main>`.",
+
+    "Create src/app/(dashboard)/layout.tsx — a Server Component. This is the authenticated layout. Steps: (a) import createClient from '@/lib/supabase/server', (b) `const supabase = await createClient()`, (c) `const { data: { user } } = await supabase.auth.getUser()`, (d) if no user, `redirect('/login')`, (e) fetch the profile: `const { data: profile } = await supabase.from('profiles').select('full_name, email').eq('id', user.id).single()`, (f) render `<div className=\"flex h-screen overflow-hidden\" style={{ backgroundColor: 'var(--color-bg)' }}>`, inside: `<Sidebar user={{ full_name: profile?.full_name ?? null, email: user.email ?? '' }} />`, then `<div className=\"flex flex-1 flex-col overflow-hidden\">`, then `<Header title=\"\" user={...} />` (title will be overridden per page — use an empty string or a default), then `<DashboardShell>{children}</DashboardShell>`. Note: since the Header title is dynamic per page, one clean approach is to pass the title from each page via a slot or prop — but since Server Components cannot pass state down through layout, the simplest Sprint 1 approach is to hardcode the title in the Header as a generic 'LeadHunter AI' and have each page render its own h1. Remove the title prop from Header in that case and let pages control their own headings.",
+
+    "Create src/app/(dashboard)/dashboard/loading.tsx — skeleton with 9 card-sized skeleton boxes in a grid.",
+    "Create src/app/(dashboard)/dashboard/error.tsx — 'use client' error boundary.",
+    "Create src/app/(dashboard)/services/loading.tsx — skeleton list.",
+    "Create src/app/(dashboard)/services/error.tsx — 'use client' error boundary.",
+    "Create src/app/(dashboard)/services/new/loading.tsx and error.tsx.",
+    "Create src/app/(dashboard)/services/[id]/loading.tsx and error.tsx.",
+    "Create src/app/(dashboard)/services/[id]/edit/loading.tsx and error.tsx.",
+    "Create src/app/(dashboard)/settings/loading.tsx and error.tsx.",
+
+    "Run `npx tsc --noEmit` to verify no type errors. Pay special attention to the Sidebar props type (the user object), the layout's redirect logic, and that all 'use client' components have the directive at the top of the file."
+  ],
+  "acceptance_criteria": [
+    "src/app/(auth)/login/page.tsx exists as a 'use client' component with email/password form, magic link option, loading and error states",
+    "src/components/layout/sidebar.tsx exists as a 'use client' component with all 8 nav links and correct Lucide icons",
+    "src/components/layout/header.tsx exists",
+    "src/components/layout/dashboard-shell.tsx exists",
+    "src/app/(dashboard)/layout.tsx fetches the authenticated user and redirects to /login if none",
+    "Every route under (dashboard) and (auth) has loading.tsx and error.tsx siblings",
+    "`npx tsc --noEmit` exits with code 0"
+  ],
+  "verification": [
+    "npx tsc --noEmit"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}

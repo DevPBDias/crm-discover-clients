@@ -1,0 +1,7 @@
+{
+  "task_id": "task-leadhunter-sprint1",
+  "task_description": "Implement Sprint 1 of LeadHunter AI: scaffold a Next.js 15 App Router project from scratch, create Supabase SQL migrations for all 17 tables, implement Supabase auth (browser + server clients + middleware), build the application shell (Sidebar, Header, DashboardShell), implement the Dashboard page with 9 metric cards (empty states), implement the Services CRUD module, implement the Settings page, and wire up TanStack Query providers. Final state: `npx tsc --noEmit` and `npm run build` both pass.",
+  "status": "pending",
+  "feature_order": ["FEAT-001", "FEAT-002", "FEAT-003", "FEAT-004", "FEAT-005"],
+  "blocked_reason": null
+}

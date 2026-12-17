@@ -1,0 +1,7 @@
+{
+  "task_id": "task-gemini-migration",
+  "task_description": "Implement the LeadHunter AI system with Google Gemini as the sole AI provider. The project has no existing source code — this task builds the AI layer (GeminiProvider, 4 agent modules, Zod schemas) from scratch using @google/genai SDK, and updates .env.example and documentation to remove all OpenAI/Anthropic references. Runs after Sprint 1 (task-leadhunter-sprint1) has been completed and committed.",
+  "status": "pending",
+  "feature_order": ["FEAT-G001", "FEAT-G002", "FEAT-G003"],
+  "blocked_reason": null
+}
