@@ -13,12 +13,12 @@
 | Planejamento e documentação | ✅ Concluído |
 | Sprint 1 — Fundação | ✅ Concluído |
 | Sprint 2 — Prospecção e Cadastro | ✅ Concluído |
-| Sprint 3 — Análise e Qualificação | 🔲 Não iniciado |
+| Sprint 3 — Análise e Qualificação | ✅ Concluído |
 | Sprint 4 — CRM e Propostas | 🔲 Não iniciado |
 | Sprint 5 — WhatsApp | 🔲 Não iniciado |
 | Sprint 6 — Finalização e Deploy | 🔲 Não iniciado |
 
-**Implementação:** Sprint 2 concluído (pronto para Sprint 3)
+**Implementação:** Sprint 3 concluído (pronto para Sprint 4)
 
 ---
 
@@ -47,7 +47,18 @@ Todos os arquivos de documentação foram criados:
 
 ## O Que Está em Andamento
 
-Pronto para iniciar o Sprint 3 — Análise e Qualificação.
+Pronto para iniciar o Sprint 4 — CRM e Propostas.
+
+### Sprint 3 — Análise e Qualificação (100%)
+
+- Proteção SSRF (`src/lib/security/ssrf-guard.ts`) bloqueando IPs privados/loopback/metadata
+- Website Analyzer (`src/services/website-analyzer/analyzer.ts`) com HTTP check, sinais HTML e PageSpeed Insights API
+- Scoring determinístico 0–100 + combinação 60/40 com IA (`src/modules/lead-intelligence/scoring.ts`)
+- Camada de abstração de IA (`OpenAIProvider`, `AnthropicProvider`, `GoogleAIProvider`, `createAIProvider`, logger de custos em `ai_interactions` com alerta `AI_DAILY_COST_ALERT_USD`)
+- Agente `LeadQualifier` (`src/modules/lead-intelligence/qualifier.ts`) com schema Zod estruturado
+- Workers/Cron `/api/cron/website-analysis` e `/api/cron/ai-qualification`
+- Página `/leads/[id]` com gráfico radar de 6 dimensões, raciocínio da IA, oportunidades, histórico e ações sob demanda
+- Filtros avançados (`minScore`, `maxScore`) na listagem `/leads`
 
 ### Sprint 2 — Prospecção e Cadastro (100%)
 
@@ -235,6 +246,7 @@ Implementação começa aqui. Duração estimada: 2 semanas.
 | Dez/2026 | Documentação de planejamento criada (versão 1.0.0) |
 | 17/12/2026 | Sprint 1 implementado |
 | 17/12/2026 | Sprint 2 implementado |
+| 17/12/2026 | Sprint 3 implementado |
 
 ---
 

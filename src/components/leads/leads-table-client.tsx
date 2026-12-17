@@ -47,6 +47,8 @@ interface LeadsTableClientProps {
     category: string;
     stage: string;
     opportunity: string;
+    minScore: string;
+    maxScore: string;
     sortBy: string;
     sortOrder: 'asc' | 'desc';
   };
@@ -86,6 +88,8 @@ export function LeadsTableClient({
   const [city, setCity] = useState(initialFilters.city);
   const [state, setState] = useState(initialFilters.state);
   const [category, setCategory] = useState(initialFilters.category);
+  const [minScore, setMinScore] = useState(initialFilters.minScore);
+  const [maxScore, setMaxScore] = useState(initialFilters.maxScore);
 
   const totalPages = Math.max(1, Math.ceil(totalCount / pageSize));
 
@@ -111,6 +115,8 @@ export function LeadsTableClient({
       city: city.trim() || null,
       state: state.trim() || null,
       category: category.trim() || null,
+      minScore: minScore.trim() || null,
+      maxScore: maxScore.trim() || null,
     });
   }
 
@@ -174,7 +180,7 @@ export function LeadsTableClient({
           Filtrar
         </Button>
 
-        <div className="md:col-span-3">
+        <div className="md:col-span-2">
           <Select
             value={initialFilters.stage}
             onValueChange={(val) => updateParams({ stage: val ?? 'all' })}
@@ -193,7 +199,7 @@ export function LeadsTableClient({
           </Select>
         </div>
 
-        <div className="md:col-span-3">
+        <div className="md:col-span-2">
           <Select
             value={initialFilters.opportunity}
             onValueChange={(val) => updateParams({ opportunity: val ?? 'all' })}
@@ -209,6 +215,23 @@ export function LeadsTableClient({
             </SelectContent>
           </Select>
         </div>
+
+        <Input
+          type="number"
+          min={0}
+          max={100}
+          value={minScore}
+          onChange={(e) => setMinScore(e.target.value)}
+          placeholder="Score mín."
+        />
+        <Input
+          type="number"
+          min={0}
+          max={100}
+          value={maxScore}
+          onChange={(e) => setMaxScore(e.target.value)}
+          placeholder="Score máx."
+        />
       </form>
 
       {/* Table */}

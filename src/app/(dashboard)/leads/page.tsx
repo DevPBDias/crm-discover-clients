@@ -25,6 +25,8 @@ interface LeadsSearchParams {
   category?: string;
   stage?: string;
   opportunity?: string;
+  minScore?: string;
+  maxScore?: string;
   sortBy?: string;
   sortOrder?: string;
   page?: string;
@@ -74,6 +76,14 @@ export default async function LeadsPage({
   if (sp.opportunity && sp.opportunity !== 'all') {
     query = query.eq('opportunity_level', sp.opportunity as never);
   }
+  const minScore = Number(sp.minScore);
+  if (sp.minScore && Number.isFinite(minScore)) {
+    query = query.gte('opportunity_score', minScore);
+  }
+  const maxScore = Number(sp.maxScore);
+  if (sp.maxScore && Number.isFinite(maxScore)) {
+    query = query.lte('opportunity_score', maxScore);
+  }
 
   const from = (page - 1) * PAGE_SIZE;
   const to = from + PAGE_SIZE - 1;
@@ -115,6 +125,8 @@ export default async function LeadsPage({
           category: sp.category ?? '',
           stage: sp.stage ?? 'all',
           opportunity: sp.opportunity ?? 'all',
+          minScore: sp.minScore ?? '',
+          maxScore: sp.maxScore ?? '',
           sortBy,
           sortOrder,
         }}
