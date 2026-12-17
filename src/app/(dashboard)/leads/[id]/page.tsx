@@ -19,6 +19,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { PoweredByGoogle } from '@/components/prospecting/powered-by-google';
 import { OpportunityRadarChart } from '@/components/leads/opportunity-radar-chart';
 import { LeadIntelligenceActions } from '@/components/leads/lead-intelligence-actions';
+import { LeadCrmWidgets } from '@/components/leads/lead-crm-widgets';
 import type { LeadQualificationOutput } from '@/modules/lead-intelligence/schemas';
 
 export default async function LeadDetailPage({
@@ -35,21 +36,43 @@ export default async function LeadDetailPage({
 
   if (!user) redirect('/login');
 
-  const [bizRes, analysesRes] = await Promise.all([
-    supabase
-      .from('businesses')
-      .select('*')
-      .eq('id', id)
-      .eq('user_id', user.id)
-      .single(),
-    supabase
-      .from('website_analyses')
-      .select('*')
-      .eq('business_id', id)
-      .eq('user_id', user.id)
-      .order('analyzed_at', { ascending: false })
-      .limit(5),
-  ]);
+  const [bizRes, analysesRes, notesRes, activitiesRes, proposalsRes] =
+    await Promise.all([
+      supabase
+        .from('businesses')
+        .select('*')
+        .eq('id', id)
+        .eq('user_id', user.id)
+        .single(),
+      supabase
+        .from('website_analyses')
+        .select('*')
+        .eq('business_id', id)
+        .eq('user_id', user.id)
+        .order('analyzed_at', { ascending: false })
+        .limit(5),
+      supabase
+        .from('lead_notes')
+        .select('*')
+        .eq('business_id', id)
+        .eq('user_id', user.id)
+        .order('created_at', { ascending: false })
+        .limit(20),
+      supabase
+        .from('activities')
+        .select('*')
+        .eq('business_id', id)
+        .eq('user_id', user.id)
+        .order('created_at', { ascending: false })
+        .limit(20),
+      supabase
+        .from('sales_proposals')
+        .select('*')
+        .eq('business_id', id)
+        .eq('user_id', user.id)
+        .order('created_at', { ascending: false })
+        .limit(10),
+    ]);
 
   const business = bizRes.data;
   if (!business) notFound();
@@ -327,6 +350,14 @@ export default async function LeadDetailPage({
           </CardContent>
         </Card>
       )}
+
+      {/* CRM Widgets: Assistant, Notes, Activities, Proposals */}
+      <LeadCrmWidgets
+        businessId={business.id}
+        initialNotes={notesRes.data ?? []}
+        initialActivities={activitiesRes.data ?? []}
+        proposals={proposalsRes.data ?? []}
+      />
     </div>
   );
 }

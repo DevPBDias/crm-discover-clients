@@ -13,8 +13,11 @@ import {
   AlertTriangle,
   Plus,
   Building2,
+  Download,
 } from 'lucide-react';
 import type { Business } from '@/types';
+import type { CrmStage } from '@/types/database';
+import { bulkUpdateBusinessStage } from '@/modules/crm/actions';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
@@ -90,6 +93,38 @@ export function LeadsTableClient({
   const [category, setCategory] = useState(initialFilters.category);
   const [minScore, setMinScore] = useState(initialFilters.minScore);
   const [maxScore, setMaxScore] = useState(initialFilters.maxScore);
+  const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
+  const [bulkStage, setBulkStage] = useState<CrmStage>('qualified');
+
+  function handleExportCsv() {
+    const headers = ['Nome', 'Categoria', 'Cidade', 'Estado', 'Telefone', 'Site', 'Score', 'Estágio'];
+    const rows = businesses.map((b) => [
+      b.name,
+      b.category ?? '',
+      b.city ?? '',
+      b.state ?? '',
+      b.phone ?? '',
+      b.website ?? '',
+      b.opportunity_score ?? '',
+      b.crm_stage,
+    ]);
+    const csv = [headers, ...rows]
+      .map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(','))
+      .join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `leads-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  async function handleBulkStage() {
+    if (selectedIds.size === 0) return;
+    await bulkUpdateBusinessStage(Array.from(selectedIds), bulkStage);
+    setSelectedIds(new Set());
+  }
 
   const totalPages = Math.max(1, Math.ceil(totalCount / pageSize));
 
@@ -235,6 +270,42 @@ export function LeadsTableClient({
       </form>
 
       {/* Table */}
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          {selectedIds.size > 0 && (
+            <>
+              <span className="text-xs text-muted-foreground">
+                {selectedIds.size} selecionada(s):
+              </span>
+              <Select
+                value={bulkStage}
+                onValueChange={(v) => setBulkStage((v as CrmStage) ?? 'qualified')}
+              >
+                <SelectTrigger className="w-44 h-8 text-xs">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {Object.entries(CRM_STAGE_LABELS).map(([k, label]) => (
+                    <SelectItem key={k} value={k}>
+                      {label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              <Button type="button" size="sm" variant="secondary" onClick={handleBulkStage}>
+                Mover estágio
+              </Button>
+            </>
+          )}
+        </div>
+        {businesses.length > 0 && (
+          <Button type="button" size="sm" variant="outline" onClick={handleExportCsv}>
+            <Download className="size-3.5" />
+            Exportar CSV
+          </Button>
+        )}
+      </div>
+
       {businesses.length === 0 ? (
         <div className="flex flex-col items-center justify-center gap-4 rounded-xl border border-dashed border-[var(--color-border)] py-20 text-center">
           <Building2 className="size-12 text-muted-foreground/40" />
@@ -259,6 +330,20 @@ export function LeadsTableClient({
           <Table>
             <TableHeader>
               <TableRow>
+                <TableHead className="w-8">
+                  <input
+                    type="checkbox"
+                    aria-label="Selecionar todos"
+                    checked={businesses.length > 0 && selectedIds.size === businesses.length}
+                    onChange={(e) => {
+                      if (e.target.checked) {
+                        setSelectedIds(new Set(businesses.map((b) => b.id)));
+                      } else {
+                        setSelectedIds(new Set());
+                      }
+                    }}
+                  />
+                </TableHead>
                 <TableHead>
                   <button
                     type="button"
@@ -324,6 +409,21 @@ export function LeadsTableClient({
                   : null;
                 return (
                   <TableRow key={b.id}>
+                    <TableCell>
+                      <input
+                        type="checkbox"
+                        aria-label={`Selecionar ${b.name}`}
+                        checked={selectedIds.has(b.id)}
+                        onChange={() => {
+                          setSelectedIds((prev) => {
+                            const next = new Set(prev);
+                            if (next.has(b.id)) next.delete(b.id);
+                            else next.add(b.id);
+                            return next;
+                          });
+                        }}
+                      />
+                    </TableCell>
                     <TableCell className="font-medium max-w-48 truncate">
                       {b.name}
                     </TableCell>

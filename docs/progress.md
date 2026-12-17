@@ -14,11 +14,11 @@
 | Sprint 1 — Fundação | ✅ Concluído |
 | Sprint 2 — Prospecção e Cadastro | ✅ Concluído |
 | Sprint 3 — Análise e Qualificação | ✅ Concluído |
-| Sprint 4 — CRM e Propostas | 🔲 Não iniciado |
+| Sprint 4 — CRM e Propostas | ✅ Concluído |
 | Sprint 5 — WhatsApp | 🔲 Não iniciado |
 | Sprint 6 — Finalização e Deploy | 🔲 Não iniciado |
 
-**Implementação:** Sprint 3 concluído (pronto para Sprint 4)
+**Implementação:** Sprint 4 concluído (pronto para Sprint 5)
 
 ---
 
@@ -47,7 +47,16 @@ Todos os arquivos de documentação foram criados:
 
 ## O Que Está em Andamento
 
-Pronto para iniciar o Sprint 4 — CRM e Propostas.
+Pronto para iniciar o Sprint 5 — WhatsApp.
+
+### Sprint 4 — CRM e Propostas (100%)
+
+- CRM Kanban (`/crm`) com colunas por estágio, drag-and-drop, contador, valor potencial agregado e filtros
+- Ações em massa (mover estágio) e exportação CSV em `/leads`
+- Assistente Comercial (`CommercialAssistant`) com drawer em `/leads/[id]`
+- Widgets de Notas (`lead_notes`), Atividades/Follow-ups (`activities`) e Propostas vinculadas em `/leads/[id]`
+- Módulo de Propostas (`/proposals`, `/proposals/[id]`) com `ProposalGenerator` IA, aprovação obrigatória (`approved_by_user`), bloqueio de envio sem aprovação e exportação PDF
+- Dashboard atualizado com Atividades Recentes e Próximos Follow-ups com alerta `< 24h`
 
 ### Sprint 3 — Análise e Qualificação (100%)
 
@@ -247,6 +256,7 @@ Implementação começa aqui. Duração estimada: 2 semanas.
 | 17/12/2026 | Sprint 1 implementado |
 | 17/12/2026 | Sprint 2 implementado |
 | 17/12/2026 | Sprint 3 implementado |
+| 17/12/2026 | Sprint 4 implementado |
 
 ---
 

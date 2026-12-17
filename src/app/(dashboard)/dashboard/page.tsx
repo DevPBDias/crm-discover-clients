@@ -16,7 +16,12 @@ import Link from 'next/link';
 import { createClient } from '@/lib/supabase/server';
 import { redirect } from 'next/navigation';
 import { MetricCard } from '@/components/dashboard/metric-card';
+import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+
+function getTomorrowIso(): string {
+  return new Date(Date.now() + 24 * 3600 * 1000).toISOString();
+}
 
 export default async function DashboardPage() {
   const supabase = await createClient();
@@ -37,6 +42,8 @@ export default async function DashboardPage() {
     revenuePotentialResult,
     leadsAnalyzedResult,
     reviewNeededResult,
+    recentActivitiesResult,
+    upcomingFollowUpsResult,
   ] = await Promise.all([
     supabase
       .from('businesses')
@@ -87,6 +94,20 @@ export default async function DashboardPage() {
       .select('*', { count: 'exact', head: true })
       .eq('user_id', user.id)
       .eq('review_needed', true),
+    supabase
+      .from('activities')
+      .select('*')
+      .eq('user_id', user.id)
+      .order('created_at', { ascending: false })
+      .limit(5),
+    supabase
+      .from('activities')
+      .select('*')
+      .eq('user_id', user.id)
+      .eq('is_completed', false)
+      .not('due_at', 'is', null)
+      .order('due_at', { ascending: true })
+      .limit(5),
   ]);
 
   function formatCurrency(rows: { total_value: number | null }[] | null): string {
@@ -145,7 +166,10 @@ export default async function DashboardPage() {
     },
   ];
 
+  const tomorrowIso = getTomorrowIso();
   const reviewCount = reviewNeededResult.count ?? 0;
+  const recentActivities = recentActivitiesResult.data ?? [];
+  const upcomingFollowUps = upcomingFollowUpsResult.data ?? [];
 
   return (
     <div className="space-y-6">
@@ -183,19 +207,60 @@ export default async function DashboardPage() {
       {/* Recent activities */}
       <div className="space-y-3">
         <h2 className="text-base font-medium text-[var(--color-text)]">Atividades Recentes</h2>
-        <div className="flex flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-[var(--color-border)] py-12 text-center">
-          <Clock className="size-10 text-muted-foreground/40" />
-          <p className="text-sm text-muted-foreground">Nenhuma atividade recente</p>
-        </div>
+        {recentActivities.length === 0 ? (
+          <div className="flex flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-[var(--color-border)] py-12 text-center">
+            <Clock className="size-10 text-muted-foreground/40" />
+            <p className="text-sm text-muted-foreground">Nenhuma atividade recente</p>
+          </div>
+        ) : (
+          <div className="divide-y divide-[var(--color-border)] rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-4">
+            {recentActivities.map((act) => (
+              <div key={act.id} className="flex items-center justify-between py-3 text-sm">
+                <div className="flex items-center gap-2">
+                  <Badge variant="outline">{act.type}</Badge>
+                  <Link href={`/leads/${act.business_id}`} className="hover:underline font-medium">
+                    {act.title}
+                  </Link>
+                </div>
+                <span className="text-xs text-muted-foreground">
+                  {new Date(act.created_at).toLocaleDateString('pt-BR')}
+                </span>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
 
       {/* Upcoming follow-ups */}
       <div className="space-y-3">
         <h2 className="text-base font-medium text-[var(--color-text)]">Próximos Follow-ups</h2>
-        <div className="flex flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-[var(--color-border)] py-12 text-center">
-          <CalendarCheck className="size-10 text-muted-foreground/40" />
-          <p className="text-sm text-muted-foreground">Nenhum follow-up agendado</p>
-        </div>
+        {upcomingFollowUps.length === 0 ? (
+          <div className="flex flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-[var(--color-border)] py-12 text-center">
+            <CalendarCheck className="size-10 text-muted-foreground/40" />
+            <p className="text-sm text-muted-foreground">Nenhum follow-up agendado</p>
+          </div>
+        ) : (
+          <div className="divide-y divide-[var(--color-border)] rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-4">
+            {upcomingFollowUps.map((fu) => {
+              const isUrgent = Boolean(fu.due_at && fu.due_at <= tomorrowIso);
+              return (
+                <div key={fu.id} className="flex items-center justify-between py-3 text-sm">
+                  <div className="flex items-center gap-2">
+                    <Badge variant={isUrgent ? 'destructive' : 'secondary'}>
+                      {isUrgent ? 'Urgente (<24h)' : fu.priority}
+                    </Badge>
+                    <Link href={`/leads/${fu.business_id}`} className="hover:underline font-medium">
+                      {fu.title}
+                    </Link>
+                  </div>
+                  <span className="text-xs text-muted-foreground">
+                    {fu.due_at ? new Date(fu.due_at).toLocaleString('pt-BR') : '—'}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        )}
       </div>
     </div>
   );

@@ -9,6 +9,7 @@ export type SearchJob = import('./database').Database['public']['Tables']['searc
 export type SearchStatus = import('./database').SearchStatus;
 export type WebsiteAnalysis = import('./database').Database['public']['Tables']['website_analyses']['Row'];
 export type AiInteraction = import('./database').Database['public']['Tables']['ai_interactions']['Row'];
+export type LeadNote = import('./database').Database['public']['Tables']['lead_notes']['Row'];
 export type Activity = import('./database').Database['public']['Tables']['activities']['Row'];
 export type SalesProposal = import('./database').Database['public']['Tables']['sales_proposals']['Row'];
 export type IntegrationSetting = import('./database').Database['public']['Tables']['integration_settings']['Row'];
