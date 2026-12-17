@@ -15,10 +15,10 @@
 | Sprint 2 — Prospecção e Cadastro | ✅ Concluído |
 | Sprint 3 — Análise e Qualificação | ✅ Concluído |
 | Sprint 4 — CRM e Propostas | ✅ Concluído |
-| Sprint 5 — WhatsApp | 🔲 Não iniciado |
+| Sprint 5 — WhatsApp | ✅ Concluído |
 | Sprint 6 — Finalização e Deploy | 🔲 Não iniciado |
 
-**Implementação:** Sprint 4 concluído (pronto para Sprint 5)
+**Implementação:** Sprint 5 concluído (pronto para Sprint 6)
 
 ---
 
@@ -47,7 +47,15 @@ Todos os arquivos de documentação foram criados:
 
 ## O Que Está em Andamento
 
-Pronto para iniciar o Sprint 5 — WhatsApp.
+Pronto para iniciar o Sprint 6 — Finalização e Deploy.
+
+### Sprint 5 — WhatsApp (100%)
+
+- Cliente WhatsApp Business Cloud API (`src/services/whatsapp/client.ts`) com envio de texto, templates e validação HMAC-SHA256
+- Compliance LGPD e janela de 24h (`src/modules/whatsapp/compliance.ts`) + detecção automática de opt-out (`STOP`, `PARE`, `CANCELAR`, etc.)
+- Webhook handler (`GET` / `POST /api/webhooks/whatsapp`) + processador assíncrono (`src/modules/whatsapp/processor.ts`) para modos manual, assistido e automático com escalação
+- Caixa de entrada (`/conversations`) e chat (`/conversations/[id]`) com Supabase Realtime, status de entrega/leitura, bloqueio de janela 24h e sugestões por IA
+- Painéis `/settings/integrations/whatsapp` e `/settings/suppression`
 
 ### Sprint 4 — CRM e Propostas (100%)
 
@@ -257,6 +265,7 @@ Implementação começa aqui. Duração estimada: 2 semanas.
 | 17/12/2026 | Sprint 2 implementado |
 | 17/12/2026 | Sprint 3 implementado |
 | 17/12/2026 | Sprint 4 implementado |
+| 17/12/2026 | Sprint 5 implementado |
 
 ---
 
