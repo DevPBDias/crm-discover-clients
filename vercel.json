@@ -1,0 +1,16 @@
+{
+  "crons": [
+    {
+      "path": "/api/cron/business-discovery",
+      "schedule": "*/5 * * * *"
+    },
+    {
+      "path": "/api/cron/website-analysis",
+      "schedule": "*/5 * * * *"
+    },
+    {
+      "path": "/api/cron/ai-qualification",
+      "schedule": "*/10 * * * *"
+    }
+  ]
+}

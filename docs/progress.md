@@ -16,9 +16,9 @@
 | Sprint 3 — Análise e Qualificação | ✅ Concluído |
 | Sprint 4 — CRM e Propostas | ✅ Concluído |
 | Sprint 5 — WhatsApp | ✅ Concluído |
-| Sprint 6 — Finalização e Deploy | 🔲 Não iniciado |
+| Sprint 6 — Finalização e Deploy | ✅ Concluído |
 
-**Implementação:** Sprint 5 concluído (pronto para Sprint 6)
+**Implementação:** Todos os 6 sprints concluídos (100%)
 
 ---
 
@@ -47,7 +47,15 @@ Todos os arquivos de documentação foram criados:
 
 ## O Que Está em Andamento
 
-Pronto para iniciar o Sprint 6 — Finalização e Deploy.
+Todos os 6 sprints do roadmap foram implementados.
+
+### Sprint 6 — Finalização e Deploy (100%)
+
+- Página de Indicadores Comerciais (`/analytics`) com taxa de qualificação, faturamento potencial vs realizado, custo de IA, funil por estágio, top 5 segmentos e filtro de período
+- Link `Indicadores` adicionado à `Sidebar`
+- Configuração de cron jobs da Vercel (`vercel.json`) e endpoint de saúde (`/api/health`)
+- Auditoria de segurança confirmando 17/17 tabelas com RLS habilitado, proteção SSRF, validação HMAC-SHA256 e zero segredos com `NEXT_PUBLIC_`
+- Documentação de operação criada em `docs/runbook.md`
 
 ### Sprint 5 — WhatsApp (100%)
 
@@ -266,6 +274,7 @@ Implementação começa aqui. Duração estimada: 2 semanas.
 | 17/12/2026 | Sprint 3 implementado |
 | 17/12/2026 | Sprint 4 implementado |
 | 17/12/2026 | Sprint 5 implementado |
+| 17/12/2026 | Sprint 6 implementado (roadmap completo) |
 
 ---
 

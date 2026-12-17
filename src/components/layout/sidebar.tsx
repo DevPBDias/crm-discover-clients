@@ -11,6 +11,7 @@ import {
   FileText,
   Briefcase,
   Settings,
+  BarChart3,
   Target,
   LogOut,
   Menu,
@@ -42,6 +43,7 @@ const NAV_LINKS = [
   { label: 'CRM', href: '/crm', icon: Kanban },
   { label: 'Conversas', href: '/conversations', icon: MessageCircle },
   { label: 'Propostas', href: '/proposals', icon: FileText },
+  { label: 'Indicadores', href: '/analytics', icon: BarChart3 },
   { label: 'Serviços', href: '/services', icon: Briefcase },
   { label: 'Configurações', href: '/settings', icon: Settings },
 ] as const;
