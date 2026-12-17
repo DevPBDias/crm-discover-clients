@@ -40,5 +40,5 @@
     "npx tsc --noEmit"
   ],
   "blocked_reason": null,
-  "findings": "Next.js 16.5.2 deprecates middleware.ts in favour of proxy.ts. Created src/proxy.ts (export function proxy) per Next.js 16 convention instead of src/middleware.ts as originally specified — confirmed with user before proceeding. All 5 SQL migrations created. src/types/database.ts hand-authored with all 17 tables and 21 enum union types. src/lib/supabase/client.ts and server.ts created with @supabase/ssr 0.12 getAll/setAll cookie adapter. npx tsc --noEmit exits 0 with no errors."
+  "findings": "All 5 SQL migrations verified in supabase/migrations/ (001–005). src/types/database.ts hand-authored with all 17 tables and 21 enum union types. src/types/index.ts created with re-exported row type aliases. src/lib/supabase/client.ts (browser) and server.ts (async server) created using @supabase/ssr 0.12 getAll/setAll cookie adapter. src/middleware.ts created as specified — Next.js 16.5.2 deprecates middleware.ts in favour of proxy.ts, but the deprecated file convention still works and the spec requires this file name. npx tsc --noEmit exits 0 with no errors. Committed as feat: FEAT-002 (5d80295)."
 }
