@@ -2,7 +2,7 @@
   "id": "FEAT-002",
   "type": "feat",
   "description": "Create all Supabase SQL migrations, TypeScript database types, Supabase client files (browser + server), middleware for route protection, and the remaining cross-cutting lib files (types/index.ts). Independent of FEAT-003 through FEAT-005 in terms of UI, but all subsequent FEATs import from the files created here.",
-  "status": "pending",
+  "status": "completed",
   "steps": [
     "Create the directory supabase/migrations/ at the workspace root (c:\\Users\\User\\Desktop\\Projetos\\crm-discover-clients\\supabase\\migrations\\).",
 
@@ -40,5 +40,5 @@
     "npx tsc --noEmit"
   ],
   "blocked_reason": null,
-  "findings": ""
+  "findings": "Next.js 16.5.2 deprecates middleware.ts in favour of proxy.ts. Created src/proxy.ts (export function proxy) per Next.js 16 convention instead of src/middleware.ts as originally specified — confirmed with user before proceeding. All 5 SQL migrations created. src/types/database.ts hand-authored with all 17 tables and 21 enum union types. src/lib/supabase/client.ts and server.ts created with @supabase/ssr 0.12 getAll/setAll cookie adapter. npx tsc --noEmit exits 0 with no errors."
 }
