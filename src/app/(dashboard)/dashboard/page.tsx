@@ -10,10 +10,13 @@ import {
   BarChart3,
   Clock,
   CalendarCheck,
+  AlertTriangle,
 } from 'lucide-react';
+import Link from 'next/link';
 import { createClient } from '@/lib/supabase/server';
 import { redirect } from 'next/navigation';
 import { MetricCard } from '@/components/dashboard/metric-card';
+import { Button } from '@/components/ui/button';
 
 export default async function DashboardPage() {
   const supabase = await createClient();
@@ -33,6 +36,7 @@ export default async function DashboardPage() {
     revenueRealizedResult,
     revenuePotentialResult,
     leadsAnalyzedResult,
+    reviewNeededResult,
   ] = await Promise.all([
     supabase
       .from('businesses')
@@ -78,6 +82,11 @@ export default async function DashboardPage() {
       .select('*', { count: 'exact', head: true })
       .eq('user_id', user.id)
       .not('opportunity_score', 'is', null),
+    supabase
+      .from('businesses')
+      .select('*', { count: 'exact', head: true })
+      .eq('user_id', user.id)
+      .eq('review_needed', true),
   ]);
 
   function formatCurrency(rows: { total_value: number | null }[] | null): string {
@@ -136,9 +145,28 @@ export default async function DashboardPage() {
     },
   ];
 
+  const reviewCount = reviewNeededResult.count ?? 0;
+
   return (
     <div className="space-y-6">
       <h1 className="text-xl font-semibold text-[var(--color-text)]">Dashboard</h1>
+
+      {reviewCount > 0 && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+          <div className="flex items-center gap-2">
+            <AlertTriangle className="size-4 shrink-0 text-amber-600" />
+            <span>
+              <strong>Revisão necessária:</strong> {reviewCount}{' '}
+              {reviewCount === 1
+                ? 'empresa suspeita de duplicidade.'
+                : 'empresas suspeitas de duplicidade.'}
+            </span>
+          </div>
+          <Button variant="outline" size="sm" render={<Link href="/leads/duplicates" />}>
+            Revisar agora
+          </Button>
+        </div>
+      )}
 
       {/* Metric cards */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">

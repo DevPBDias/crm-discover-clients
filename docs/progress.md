@@ -12,13 +12,13 @@
 |---|---|
 | Planejamento e documentação | ✅ Concluído |
 | Sprint 1 — Fundação | ✅ Concluído |
-| Sprint 2 — Prospecção e Cadastro | 🔲 Não iniciado |
+| Sprint 2 — Prospecção e Cadastro | ✅ Concluído |
 | Sprint 3 — Análise e Qualificação | 🔲 Não iniciado |
 | Sprint 4 — CRM e Propostas | 🔲 Não iniciado |
 | Sprint 5 — WhatsApp | 🔲 Não iniciado |
 | Sprint 6 — Finalização e Deploy | 🔲 Não iniciado |
 
-**Implementação:** Sprint 1 concluído (em andamento para Sprint 2)
+**Implementação:** Sprint 2 concluído (pronto para Sprint 3)
 
 ---
 
@@ -47,7 +47,17 @@ Todos os arquivos de documentação foram criados:
 
 ## O Que Está em Andamento
 
-Pronto para iniciar o Sprint 2 — Prospecção e Cadastro.
+Pronto para iniciar o Sprint 3 — Análise e Qualificação.
+
+### Sprint 2 — Prospecção e Cadastro (100%)
+
+- Normalizadores de domínio e telefone (`src/lib/utils/normalizers.ts`)
+- Cliente Google Places API (New) com `FieldMask` restrito e retry (`src/services/google-places/`)
+- Algoritmo de deduplicação em 4 etapas (`src/modules/leads/deduplication.ts`)
+- Central de Prospecção (`/prospecting`) com busca ao vivo, agendamento em background, histórico e atribuição *"Powered by Google"*
+- Worker/Cron `/api/cron/business-discovery`
+- Listagem de Leads (`/leads`) com filtros, ordenação e paginação server-side (50/página)
+- Cadastro manual (`/leads/new`), detalhes (`/leads/[id]`) e revisão de duplicatas (`/leads/duplicates`) + alerta no Dashboard
 
 ### Sprint 1 — Fundação (100%)
 
@@ -224,6 +234,7 @@ Implementação começa aqui. Duração estimada: 2 semanas.
 |---|---|
 | Dez/2026 | Documentação de planejamento criada (versão 1.0.0) |
 | 17/12/2026 | Sprint 1 implementado |
+| 17/12/2026 | Sprint 2 implementado |
 
 ---
 
